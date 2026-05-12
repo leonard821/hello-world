@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello World ✨</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#0a0a1a;color:#e0e0e0;overflow-x:hidden;min-height:100vh}
+  
+  /* 粒子背景 */
+  canvas#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0}
+  
+  .container{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+  
+  /* 主卡片 */
+  .card{background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:60px 50px;max-width:600px;width:100%;text-align:center;animation:fadeUp .8s ease-out;box-shadow:0 25px 60px rgba(0,0,0,0.3)}
+  
+  @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+  
+  .avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);margin:0 auto 30px;display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 0 30px rgba(102,126,234,0.4);animation:pulse 2s ease-in-out infinite}
+  
+  @keyframes pulse{0%,100%{box-shadow:0 0 30px rgba(102,126,234,0.4)}50%{box-shadow:0 0 50px rgba(118,75,162,0.6)}}
+  
+  h1{font-size:2.5em;margin-bottom:10px;background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  
+  .subtitle{color:#888;font-size:1.1em;margin-bottom:30px;line-height:1.6}
+  
+  .skills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px}
+  .skill{background:rgba(102,126,234,0.15);border:1px solid rgba(102,126,234,0.3);padding:8px 18px;border-radius:20px;font-size:.9em;transition:all .3s}
+  .skill:hover{background:rgba(102,126,234,0.3);transform:translateY(-2px)}
+  
+  .time-display{font-size:1.4em;color:#667eea;margin:20px 0;font-variant-numeric:tabular-nums}
+  
+  .btn{display:inline-block;padding:14px 40px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;text-decoration:none;border-radius:50px;font-size:1.05em;font-weight:600;transition:all .3s;border:none;cursor:pointer}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(102,126,234,0.4)}
+  
+  /* 浮动装饰 */
+  .float-shapes{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .shape{position:absolute;border-radius:50%;opacity:.06}
+  .shape:nth-child(1){width:400px;height:400px;background:#667eea;top:-100px;right:-100px;animation:float1 8s ease-in-out infinite}
+  .shape:nth-child(2){width:300px;height:300px;background:#764ba2;bottom:-50px;left:-50px;animation:float2 10s ease-in-out infinite}
+  .shape:nth-child(3){width:200px;height:200px;background:#f093fb;top:50%;left:60%;animation:float3 6s ease-in-out infinite}
+  
+  @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,30px)}}
+  @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-20px)}}
+  @keyframes float3{0%,100%{transform:translate(0,0)}50%{transform:translate(-15px,15px)}}
+  
+  footer{position:relative;z-index:1;text-align:center;padding:20px;color:#555;font-size:.85em}
+  
+  @media(max-width:640px){
+    .card{padding:40px 25px}
+    h1{font-size:2em}
+  }
+</style>
+</head>
+<body>
+
+<div class="float-shapes">
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <div class="shape"></div>
+</div>
+
+<canvas id="particles"></canvas>
+
+<div class="container">
+  <div class="card">
+    <div class="avatar">🚀</div>
+    <h1>Hello, World!</h1>
+    <p class="subtitle">这是一个由 AI 生成并自动部署的页面<br>简洁、优雅、充满科技感</p>
+    
+    <div class="skills">
+      <span class="skill">✨ HTML5</span>
+      <span class="skill">🎨 CSS3</span>
+      <span class="skill">⚡ Vanilla JS</span>
+      <span class="skill">🌐 Auto Deploy</span>
+    </div>
+    
+    <div class="time-display" id="clock"></div>
+    
+    <p style="margin-bottom:25px;color:#666;font-size:.95em">当前时间 · 实时刷新</p>
+    
+    <button class="btn" onclick="this.textContent='🎉 你点击了按钮！';this.style.background='linear-gradient(135deg,#11998e,#38ef7d)'">
+      点我试试
+    </button>
+  </div>
+</div>
+
+<footer>Powered by OpenClaw AI · Deployed on Netlify</footer>
+
+<script>
+// 粒子动画
+(function(){
+  const c=document.getElementById('particles'),ctx=c.getContext('2d');
+  let w=c.width=window.innerWidth,h=c.height=window.innerHeight;
+  const particles=[];
+  
+  for(let i=0;i<80;i++){
+    particles.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:Math.random()*2+.5,a:Math.random()*.5+.1});
+  }
+  
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    particles.forEach((p,i)=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=w;if(p.x>w)p.x=0;
+      if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(102,126,234,${p.a})`;ctx.fill();
+      
+      // 连线
+      for(let j=i+1;j<particles.length;j++){
+        const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){
+          ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle=`rgba(102,126,234,${.08*(1-d/120)})`;
+          ctx.lineWidth=.5;ctx.stroke();
+        }
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  
+  draw();
+  window.addEventListener('resize',()=>{w=c.width=window.innerWidth;h=c.height=window.innerHeight});
+})();
+
+// 时钟
+function updateClock(){
+  const now=new Date();
+  const h=String(now.getHours()).padStart(2,'0');
+  const m=String(now.getMinutes()).padStart(2,'0');
+  const s=String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clock').textContent=`${h}:${m}:${s}`;
+}
+updateClock();setInterval(updateClock,1000);
+</script>
+</body>
+</html>
